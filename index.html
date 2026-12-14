@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回信 · The Reply — 原创宇宙时空科幻短片</title>
+  <meta name="description" content="把宇宙 138 亿年压缩成一年：最后 12 秒人类写下文字，80 年人生只占 0.18 秒。现在，向一万光年外发去一句话，静静等待回信。">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="回信 · The Reply">
+  <meta property="og:description" content="原创宇宙、时间与人类文明科幻短片（2 分 08 秒）。建议关灯、戴上耳机、从头观看。">
+  <meta property="og:url" content="https://edgora-ai.github.io/3d-mv/">
+  <meta property="og:image" content="https://edgora-ai.github.io/3d-mv/%E5%9B%9E%E4%BF%A1-%E5%B0%81%E9%9D%A2.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05070c">
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-elevated: rgba(12, 16, 26, 0.78);
+      --border: rgba(151, 200, 255, 0.14);
+      --border-strong: rgba(255, 224, 178, 0.28);
+      --text: #ece6da;
+      --text-dim: #9aa4b6;
+      --text-muted: #6c778b;
+      --ember: #ffdfa8;
+      --ember-strong: #ffb16e;
+      --ice: #97c8ff;
+      --return: #e6fbff;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% -10%, rgba(151, 200, 255, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 95%, rgba(255, 177, 110, 0.08), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 12% 70%, rgba(120, 170, 235, 0.06), transparent 65%);
+      transition: opacity 0.6s ease;
+    }
+
+    body.cinema-dim::before {
+      opacity: 0.15;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      transition: opacity 0.8s ease;
+    }
+
+    body.cinema-dim #starfield {
+      opacity: 0.1;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      transition: opacity 0.5s ease;
+    }
+
+    body.cinema-dim header,
+    body.cinema-dim .editorial,
+    body.cinema-dim footer {
+      opacity: 0.14;
+    }
+
+    body.cinema-dim header:hover,
+    body.cinema-dim .editorial:hover,
+    body.cinema-dim footer:hover {
+      opacity: 0.85;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--ember);
+      text-shadow: 0 0 28px rgba(255, 200, 130, 0.22);
+    }
+
+    .brand .en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.34em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.65);
+    }
+
+    /* Cinema stage */
+    .stage-wrap {
+      position: relative;
+      border-radius: 14px;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(151, 200, 255, 0.28), rgba(255, 177, 110, 0.16) 45%, rgba(151, 200, 255, 0.08));
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.75),
+        0 0 60px rgba(151, 200, 255, 0.07);
+      transition: box-shadow 0.5s ease;
+    }
+
+    body.cinema-dim .stage-wrap {
+      box-shadow:
+        0 32px 100px rgba(0, 0, 0, 0.95),
+        0 0 90px rgba(151, 200, 255, 0.1);
+    }
+
+    .stage {
+      position: relative;
+      background: #000;
+      border-radius: 13px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+
+    video#film {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .listen-tip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ember);
+      letter-spacing: 0.03em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ice);
+      box-shadow: 0 0 10px var(--ice);
+      flex-shrink: 0;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(18, 25, 40, 0.82);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(28, 38, 58, 0.92);
+      color: var(--ember);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      border-color: rgba(255, 223, 168, 0.42);
+      background: linear-gradient(180deg, rgba(255, 198, 128, 0.18), rgba(255, 177, 110, 0.08));
+      color: var(--ember);
+    }
+
+    .btn.primary:hover {
+      border-color: rgba(255, 223, 168, 0.72);
+      background: linear-gradient(180deg, rgba(255, 198, 128, 0.28), rgba(255, 177, 110, 0.14));
+    }
+
+    .btn.active {
+      border-color: rgba(151, 200, 255, 0.55);
+      color: var(--return);
+      background: rgba(151, 200, 255, 0.14);
+    }
+
+    /* Editorial / Cosmic Calendar */
+    .editorial {
+      margin-top: 40px;
+      transition: opacity 0.5s ease;
+    }
+
+    .epigraph {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .epigraph p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.06rem, 2vw, 1.24rem);
+      line-height: 1.9;
+      color: var(--text);
+      letter-spacing: 0.06em;
+    }
+
+    .epigraph .highlight {
+      color: var(--ember);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .timeline { grid-template-columns: 1fr; }
+      .page { padding: 18px 14px 48px; }
+    }
+
+    .card {
+      padding: 18px 18px 16px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card .scale-time {
+      font-family: var(--mono);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ice);
+      letter-spacing: 0.02em;
+    }
+
+    .card:last-child .scale-time {
+      color: var(--ember-strong);
+    }
+
+    .card .scale-event {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .card .scale-real {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .chilling {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      padding: 20px 24px;
+      border-left: 2px solid rgba(255, 223, 168, 0.45);
+      background: linear-gradient(90deg, rgba(255, 223, 168, 0.05), transparent);
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .chilling strong {
+      color: var(--ember);
+      font-weight: 500;
+    }
+
+    details.notes {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 14px 18px;
+    }
+
+    details.notes summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      user-select: none;
+    }
+
+    details.notes summary::-webkit-details-marker { display: none; }
+
+    details.notes summary::after {
+      content: "展开";
+      font-size: 0.78rem;
+      color: var(--ice);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    details.notes[open] summary::after {
+      content: "收起";
+    }
+
+    .notes-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.8;
+      color: var(--text-dim);
+    }
+
+    .notes-body p {
+      margin: 0 0 10px;
+    }
+
+    .notes-body code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(151, 200, 255, 0.08);
+      color: var(--return);
+    }
+
+    .notes-body ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .notes-body li {
+      margin-bottom: 6px;
+    }
+
+    .notes-body a {
+      color: var(--ice);
+      text-decoration: none;
+    }
+
+    .notes-body a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(151, 200, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: opacity 0.5s ease;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ember);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header>
+      <div class="brand">
+        <h1>回信</h1>
+        <span class="en">The Reply</span>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">02:08</span>
+        <span class="pill">720p 在线 · 1080p 原片</span>
+        <span class="pill">48 kHz 立体声</span>
+      </div>
+    </header>
+
+    <section aria-label="影片播放">
+      <div class="stage-wrap">
+        <div class="stage">
+          <video
+            id="film"
+            controls
+            playsinline
+            preload="metadata"
+            poster="%E5%9B%9E%E4%BF%A1-%E5%B0%81%E9%9D%A2.png"
+          >
+            <source src="%E5%9B%9E%E4%BF%A1-%E8%BD%BB%E9%87%8F%E7%89%88.mp4" type="video/mp4">
+            当前浏览器不支持 HTML5 视频播放，请直接下载
+            <a href="%E5%9B%9E%E4%BF%A1-%E8%BD%BB%E9%87%8F%E7%89%88.mp4">720p 轻量版</a> 或
+            <a href="https://github.com/edgora-ai/3d-mv/releases/download/v1.0.0/the-reply-1080p.mp4">1080p 原片</a>。
+          </video>
+        </div>
+      </div>
+
+      <div class="stage-bar">
+        <div class="listen-tip">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>建议关灯、戴上耳机、从头观看，不要快进，尤其是最后二十秒。</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-fullscreen">全屏观影</button>
+          <button type="button" class="btn" id="btn-dim" aria-pressed="false">关灯模式</button>
+          <a
+            class="btn"
+            href="https://github.com/edgora-ai/3d-mv/releases/download/v1.0.0/the-reply-1080p.mp4"
+            rel="noopener"
+          >下载 1080p 原片 (270 MB)</a>
+          <a class="btn" href="%E4%BD%99%E5%85%89.html">互动星系《余光》</a>
+          <a class="btn" href="https://github.com/edgora-ai/3d-mv" target="_blank" rel="noopener">GitHub 源码</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" aria-label="宇宙年缩尺简介">
+      <div class="epigraph">
+        <p>假如把宇宙至今约 <span class="highlight">138 亿年</span> 的历史压缩成一年，今天就是这一年的末尾。</p>
+      </div>
+
+      <div class="timeline">
+        <article class="card">
+          <div class="scale-time">9 月初</div>
+          <div class="scale-event">地球形成</div>
+          <div class="scale-real">约 45.4 亿年前，距离年末约 120 天。</div>
+        </article>
+        <article class="card">
+          <div class="scale-time">最后 11 分钟</div>
+          <div class="scale-event">智人出现</div>
+          <div class="scale-real">约 30 万年历史，约合 11 分 26 秒。</div>
+        </article>
+        <article class="card">
+          <div class="scale-time">最后 12 秒</div>
+          <div class="scale-event">文字诞生</div>
+          <div class="scale-real">西亚早期泥板文字约公元前 3400–3200 年；早期农业在最后 27.4 秒。</div>
+        </article>
+        <article class="card">
+          <div class="scale-time">0.18 秒</div>
+          <div class="scale-event">八十年人生</div>
+          <div class="scale-real">一个完整的人生，在这只钟上只有 0.1828 秒。</div>
+        </article>
+      </div>
+
+      <blockquote class="chilling">
+        影片后半段，你将亲自等待一封来自一万光年之外的回信。<br>
+        真正令人不寒而栗的，也许不是宇宙中没有其他文明。<br>
+        <strong>而是我们终于等到了回答。</strong>
+      </blockquote>
+
+      <details class="notes">
+        <summary>计时方法、物理设定与资料来源（含剧情信息，建议观影后展开）</summary>
+        <div class="notes-body">
+          <p>
+            前半部为跳切回顾；<strong>从 01:08 发射开始，直到回信抵达，屏幕时间严格按宇宙年比例连续推进</strong>。
+            换算式：<code>缩尺秒数 = 实际年数 × 31,536,000 ÷ 13,800,000,000</code>。
+          </p>
+          <ul>
+            <li>思想实验假设双方在同一近似惯性系中相距 1 万光年、相对静止、真空传播、彼端立即理解并回传。单程 1 万年（22.852 秒），往返约 2 万年（45.704 秒），约为人类现有文字史的 3.7 倍。</li>
+            <li>对应时间节点：发射 68.000 秒、彼端收到并回应 90.852 秒、信号回到地球 113.704 秒。外星收信者、未来城市与废弃观测站均为思想实验虚构意象。</li>
+            <li>画面由 Apple Metal 计算着色器与 Python 程序化管线渲染，配乐与无线电脉冲由 <code>src/sound.py</code> 合成。</li>
+            <li>事实参考：<a href="https://science.nasa.gov/universe/overview/" target="_blank" rel="noopener">NASA Universe</a> ·
+              <a href="https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" target="_blank" rel="noopener">Smithsonian Human Origins</a> ·
+              <a href="https://www.getty.edu/news/where-did-writing-come-from/" target="_blank" rel="noopener">Getty Writing Origins</a>。
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <span>原创思想实验短片《回信 · The Reply》 · Apple Metal / Python / FFmpeg</span>
+      <span>
+        Earth &amp; sky maps adapted from
+        <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const video = document.getElementById('film');
+      const btnFull = document.getElementById('btn-fullscreen');
+      const btnDim = document.getElementById('btn-dim');
+
+      function setDim(on) {
+        document.body.classList.toggle('cinema-dim', on);
+        btnDim.classList.toggle('active', on);
+        btnDim.setAttribute('aria-pressed', String(on));
+        btnDim.textContent = on ? '开灯' : '关灯模式';
+      }
+
+      btnDim.addEventListener('click', () => {
+        setDim(!document.body.classList.contains('cinema-dim'));
+      });
+
+      btnFull.addEventListener('click', async () => {
+        try {
+          if (video.requestFullscreen) {
+            await video.requestFullscreen();
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+          }
+          if (video.paused) {
+            video.play().catch(() => {});
+          }
+        } catch (_) {}
+      });
+
+      video.addEventListener('play', () => setDim(true));
+      video.addEventListener('ended', () => setDim(false));
+
+      // Lightweight ambient starfield (pauses automatically while video plays)
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let rafId = null;
+
+      function seedStars() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(140, Math.max(48, Math.floor((w * h) / 11000)));
+        stars = [];
+        let s = 13800;
+        const rand = () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+        for (let i = 0; i < count; i++) {
+          const warm = rand() < 0.22;
+          stars.push({
+            x: rand() * w,
+            y: rand() * h,
+            r: 0.45 + rand() * 1.15,
+            a: 0.16 + rand() * 0.55,
+            p: rand() * Math.PI * 2,
+            sp: 0.0004 + rand() * 0.0009,
+            color: warm ? '255, 220, 175' : '185, 218, 255'
+          });
+        }
+      }
+
+      function draw(t) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (const st of stars) {
+          const alpha = st.a * (0.68 + 0.32 * Math.sin(st.p + t * st.sp));
+          ctx.fillStyle = `rgba(${st.color}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (video.paused || video.ended) {
+          rafId = requestAnimationFrame(draw);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startStars() {
+        if (!rafId && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          rafId = requestAnimationFrame(draw);
+        }
+      }
+
+      video.addEventListener('pause', startStars);
+      video.addEventListener('ended', startStars);
+      window.addEventListener('resize', () => {
+        seedStars();
+        draw(performance.now());
+      });
+
+      seedStars();
+      draw(0);
+      startStars();
+    })();
+  </script>
+</body>
+</html>
