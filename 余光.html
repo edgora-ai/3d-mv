@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<!--
+    THIS IS A TEMPLATE THAT SHOULD BE USED EVERY TIME AND MODIFIED.
+    WHAT TO KEEP:
+    ✓ Overall structure (header, sidebar, main content)
+    ✓ Anthropic branding (colors, fonts, layout)
+    ✓ Seed navigation section (always include this)
+    ✓ Self-contained artifact (everything inline)
+
+    WHAT TO CREATIVELY EDIT:
+    ✗ The p5.js algorithm (implement YOUR vision)
+    ✗ The parameters (define what YOUR art needs)
+    ✗ The UI controls (match YOUR parameters)
+
+    Let your philosophy guide the implementation.
+    The world is your oyster - be creative!
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afterlight · 回信</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Anthropic Brand Colors */
+        :root {
+            --anthropic-dark: #141413;
+            --anthropic-light: #faf9f5;
+            --anthropic-mid-gray: #b0aea5;
+            --anthropic-light-gray: #e8e6dc;
+            --anthropic-orange: #d97757;
+            --anthropic-blue: #6a9bcc;
+            --anthropic-green: #788c5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--anthropic-light) 0%, #f5f3ee 100%);
+            min-height: 100vh;
+            color: var(--anthropic-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar h1 {
+            font-family: 'Lora', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: var(--anthropic-mid-gray);
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        /* Control Sections */
+        .control-section {
+            margin-bottom: 32px;
+        }
+
+        .control-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--anthropic-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-section h3::before {
+            content: '•';
+            color: var(--anthropic-orange);
+            font-weight: bold;
+        }
+
+        /* Seed Controls */
+        .seed-input {
+            width: 100%;
+            background: var(--anthropic-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--anthropic-light-gray);
+            text-align: center;
+        }
+
+        .seed-input:focus {
+            outline: none;
+            border-color: var(--anthropic-orange);
+            box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.1);
+            background: white;
+        }
+
+        .seed-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .regen-button {
+            margin-bottom: 0;
+        }
+
+        /* Parameter Controls */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: var(--anthropic-light-gray);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #c86641;
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* Color Pickers */
+        .color-group {
+            margin-bottom: 16px;
+        }
+
+        .color-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            margin-bottom: 4px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-container input[type="color"] {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Buttons */
+        .button {
+            background: var(--anthropic-orange);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #c86641;
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.secondary {
+            background: var(--anthropic-blue);
+        }
+
+        .button.secondary:hover {
+            background: #5a8bb8;
+        }
+
+        .button.tertiary {
+            background: var(--anthropic-green);
+        }
+
+        .button.tertiary:hover {
+            background: #6b7b52;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .button-row .button {
+            flex: 1;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(20, 20, 19, 0.1);
+            background: white;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Responsive - Stack on mobile */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .canvas-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Control Sidebar -->
+        <div class="sidebar">
+            <!-- Headers (CUSTOMIZE THIS FOR YOUR ART) -->
+            <h1>Afterlight</h1>
+            <div class="subtitle">回信 · One pulse, two arrivals.</div>
+
+            <!-- Seed Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="12345" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+            <button class="button secondary" onclick="updateSeed()" style="margin-top:8px">Go to seed</button>
+        </div><div class="control-section"><h3>Parameters</h3><div class="control-group"><label for="density">Stars</label><div class="slider-container">
+        <input type="range" id="density" min="16000" max="140000" step="2000" value="96000" oninput="updateParam('density',this.value)">
+        <span class="value-display" id="density-value">96000</span></div></div><div class="control-group"><label for="winding">Arm winding</label><div class="slider-container">
+        <input type="range" id="winding" min="1.3" max="5" step="0.01" value="3.24" oninput="updateParam('winding',this.value)">
+        <span class="value-display" id="winding-value">3.24</span></div></div><div class="control-group"><label for="tilt">Disc opening</label><div class="slider-container">
+        <input type="range" id="tilt" min="0.15" max="1" step="0.01" value="0.51" oninput="updateParam('tilt',this.value)">
+        <span class="value-display" id="tilt-value">0.51</span></div></div><div class="control-group"><label for="distance">Separation (px)</label><div class="slider-container">
+        <input type="range" id="distance" min="160" max="550" step="5" value="320" oninput="updateParam('distance',this.value)">
+        <span class="value-display" id="distance-value">320</span></div></div></div><div class="control-section"><h3>Colors</h3><div class="color-group"><label for="color1">Ice</label><div class="color-picker-container">
+        <input type="color" id="color1" value="#97c8ff" onchange="updateColor('color1', this.value)"><span class="color-value" id="color1-value">#97c8ff</span></div></div><div class="color-group"><label for="color2">Ember</label><div class="color-picker-container">
+        <input type="color" id="color2" value="#ffb16e" onchange="updateColor('color2', this.value)"><span class="color-value" id="color2-value">#ffb16e</span></div></div><div class="color-group"><label for="color3">Return</label><div class="color-picker-container">
+        <input type="color" id="color3" value="#e6fbff" onchange="updateColor('color3', this.value)"><span class="color-value" id="color3-value">#e6fbff</span></div></div></div><!-- Actions Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Actions</h3><button class="button" style="margin-bottom:8px" onclick="initializeSystem()">Regenerate</button>
+                <div class="button-row">
+                    <button class="button" onclick="resetParameters()">Reset</button><button class="button secondary" onclick="saveCanvas('afterlight-'+params.seed,'png')">PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Initializing generative art...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const defaults = {seed: 12345, density: 96000, winding: 3.24, tilt: 0.51, distance: 320,
+    colorPalette: ['#97c8ff','#ffb16e','#e6fbff']};
+let params = structuredClone(defaults);
+let field, origin, remote, elapsed, tickStart;
+const flight = 365 * 86400 * 10000 / 13.8e9;
+
+function setup() {
+    pixelDensity(1);
+    const canvas = createCanvas(1200,1200);
+    canvas.parent('canvas-container');
+    document.querySelector('.loading').style.display='none';
+    frameRate(30);
+    initializeSystem();
+}
+function initializeSystem() {
+    randomSeed(params.seed);
+    noiseSeed(params.seed);
+    const ctx = drawingContext;
+    ctx.globalCompositeOperation = 'source-over';
+    background('#02050c');
+    ctx.globalCompositeOperation = 'lighter';
+    const [ice, ember] = params.colorPalette;
+    const glow = (x,y,r,color,alpha) => {
+        const grad = ctx.createRadialGradient(x,y,0,x,y,r);
+        grad.addColorStop(0,color);grad.addColorStop(.21,color+'61');grad.addColorStop(1,color+'00');
+        ctx.globalAlpha=alpha;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,2*r,2*r);
+    };
+    for(let i=0;i<3600;i++) {
+        const x=random(width),y=random(height);
+        const power=pow(random(),7),ink=i%3?ice:ember;
+        ctx.fillStyle=ink;ctx.globalAlpha=.15+.67*power;
+        ctx.fillRect(x,y,.8+power,.8+power);
+        if(power>.73)glow(x,y,4+11*power,ink,.27);
+    }
+    const cs=cos(-.32),sn=sin(-.32);
+    function project(x,y,z){
+        const v=y*params.tilt+z;
+        return [600+x*cs-v*sn,590+x*sn+v*cs];
+    }
+    glow(600,590,473,ice,.11);glow(600,590,214,ember,.43);
+    for(let i=0;i<params.density;i++) {
+        const radius=pow(random(),.81)*563;
+        const arm=i%2, scatter=randomGaussian()*(.082+.23*(i%5===0?3:1));
+        const theta=arm*PI-params.winding*log(.045+radius/563)+scatter;
+        const sx=cos(theta)*radius, sy=sin(theta)*radius;
+        const dust=noise(14+.018*sx,13+.018*sy);
+        const [x,y]=project(sx,sy,randomGaussian()*(6.3+radius*.017+abs(scatter)*18));
+        const color=radius<97||i%9===0 ? ember:ice;
+        const presence=constrain((dust-.255)*2.28,0,1)*pow(1-radius/592,.65);
+        const level=pow(random(),6);
+        ctx.fillStyle=color;ctx.globalAlpha=presence*(.31+.62*level);
+        ctx.fillRect(x,y,.81+level*1.5,.81+level*1.5);
+        if(i%9===0)glow(x,y,7+random(24),color,.069*presence);
+        if(level>.978)glow(x,y,5+random(12),color,.52*presence);
+    }
+    glow(600,590,63,ember,.78);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    origin=project(-235,16,0);remote=project(-235+params.distance,128,0);
+    field=get();tickStart=millis();elapsed=0;
+}
+function draw() {
+    const ctx=drawingContext;
+    image(field,0,0);
+    elapsed=(millis()-tickStart)*.001;
+    const phase=(elapsed/flight)%2;
+    const source=phase<1?origin:remote,dest=phase<1?remote:origin;
+    const f=phase%1,r=dist(...source,...dest)*f;
+    const color=params.colorPalette[2];
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=15;
+    for(const [x,y] of [source,dest]){
+        ctx.globalAlpha=.97;ctx.beginPath();ctx.arc(x,y,3.6,0,TWO_PI);ctx.fill();
+        ctx.globalAlpha=.47;ctx.beginPath();ctx.arc(x,y,10,0,TWO_PI);ctx.stroke();
+    }
+    for(const offset of [0,6.8]) {
+        if(r<offset)continue;
+        ctx.lineWidth=offset?.8:1.7;ctx.globalAlpha=.64*(1-pow(f,9));
+        ctx.beginPath();ctx.arc(...source,r-offset,0,TWO_PI);ctx.stroke();
+    }
+    ctx.globalAlpha=.93;ctx.beginPath();ctx.arc(lerp(source[0],dest[0],f),lerp(source[1],dest[1],f),2.3,0,TWO_PI);ctx.fill();
+    ctx.restore();
+}
+function updateParam(key,value) {
+    params[key]=Number(value);
+    document.getElementById(key+'-value').textContent=value;
+    initializeSystem();
+}
+function updateColor(id,value){
+    params.colorPalette[Number(id.slice(-1))-1]=value;
+    document.getElementById(id+'-value').textContent=value;
+    initializeSystem();
+}
+function resetParameters(){
+    params=structuredClone(defaults);
+    for(const key of ['density','winding','tilt','distance']) {
+        document.getElementById(key).value=params[key];
+        document.getElementById(key+'-value').textContent=params[key];
+    }
+    params.colorPalette.forEach((color,i)=>{
+        document.getElementById('color'+(i+1)).value=color;
+        document.getElementById('color'+(i+1)+'-value').textContent=color;
+    });
+    updateSeedDisplay();initializeSystem();
+}
+function updateSeedDisplay() {
+            document.getElementById('seed-input').value = params.seed;
+        }
+
+        function updateSeed() {
+            let input = document.getElementById('seed-input');
+            let newSeed = parseInt(input.value);
+            if (newSeed && newSeed > 0) {
+                params.seed = newSeed;
+                initializeSystem();
+            } else {
+                // Reset to current seed if invalid
+                updateSeedDisplay();
+            }
+        }
+
+        function previousSeed() {
+            params.seed = Math.max(1, params.seed - 1);
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function nextSeed() {
+            params.seed = params.seed + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function randomSeedAndUpdate() {
+            params.seed = Math.floor(Math.random() * 999999) + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        // Initialize UI on load
+        window.addEventListener('load', function() {
+            updateSeedDisplay();
+        });
+    </script>
+</body>
+</html>

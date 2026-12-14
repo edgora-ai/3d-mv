@@ -1,0 +1,14 @@
+# 1080p master video (270 MB, exceeds GitHub 100 MB blob limit; published via GitHub Releases)
+/回信.mp4
+
+# Local rendering workspace and intermediate artifacts
+.work/
+*.rgba
+*.wav
+*.aiff
+renderer
+
+# Python & macOS
+__pycache__/
+*.py[cod]
+.DS_Store
